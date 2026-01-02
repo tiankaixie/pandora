@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  Input: pdf.js library for PDF parsing, vanilla JavaScript
+  Output: Web interface for PDF to AZW3 conversion
+  Pos: Main entry point for the PDF to AZW3 converter application
+  If this file is updated, you must update this header and the parent folder's README.md.
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF 转 AZW3 在线转换器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PDF 转 AZW3 转换器</h1>
+            <p class="subtitle">将 PDF 文件转换为 Kindle AZW3 格式</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <p class="upload-text">拖拽 PDF 文件到这里</p>
+                    <p class="upload-hint">或者点击选择文件</p>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </div>
+            </div>
+
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="file-details">
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-size" id="fileSize"></span>
+                </div>
+                <button class="remove-btn" id="removeFile">✕</button>
+            </div>
+
+            <div class="options-section" id="optionsSection" style="display: none;">
+                <h3>转换选项</h3>
+                <div class="option-group">
+                    <label for="bookTitle">书籍标题:</label>
+                    <input type="text" id="bookTitle" placeholder="输入书籍标题">
+                </div>
+                <div class="option-group">
+                    <label for="bookAuthor">作者:</label>
+                    <input type="text" id="bookAuthor" placeholder="输入作者名">
+                </div>
+            </div>
+
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">准备中...</p>
+            </div>
+
+            <div class="action-section">
+                <button class="convert-btn" id="convertBtn" disabled>开始转换</button>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="success-icon">✓</div>
+                <p class="success-text">转换完成！</p>
+                <button class="download-btn" id="downloadBtn">下载 AZW3 文件</button>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-icon">✕</div>
+                <p class="error-text" id="errorText"></p>
+                <button class="retry-btn" id="retryBtn">重试</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>注意: AZW3 格式转换在浏览器端完成，您的文件不会上传到服务器</p>
+            <p class="tech-note">技术说明: 实际生成的是 MOBI 格式文件（AZW3 的前身），Kindle 完全兼容</p>
+        </footer>
+    </div>
+
+    <!-- PDF.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <script src="converter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
